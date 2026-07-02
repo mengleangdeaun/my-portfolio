@@ -1,0 +1,161 @@
+/* src/index.css */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* OKLCH Brand Palette 
+     To change your app's primary color, just change the last number (Hue). 
+     150 = Emerald, 250 = Blue, 300 = Purple, 20 = Red, etc. */
+  --color-brand-50: oklch(0.97 0.02 250);
+  --color-brand-100: oklch(0.93 0.04 250);
+  --color-brand-200: oklch(0.88 0.08 250);
+  --color-brand-300: oklch(0.81 0.12 250);
+  --color-brand-400: oklch(0.72 0.16 250);
+  --color-brand-500: oklch(0.62 0.19 250);
+  --color-brand-600: oklch(0.53 0.17 250);
+  --color-brand-700: oklch(0.44 0.14 250);
+  --color-brand-800: oklch(0.36 0.11 250);
+  --color-brand-900: oklch(0.30 0.09 250);
+  --color-brand-950: oklch(0.22 0.07 250);
+
+  --color-secondary-50: oklch(0.98 0.02 75);
+  --color-secondary-100: oklch(0.95 0.04 75);
+  --color-secondary-200: oklch(0.90 0.08 75);
+  --color-secondary-300: oklch(0.82 0.12 75);
+  --color-secondary-400: oklch(0.74 0.16 75);
+  --color-secondary-500: oklch(0.65 0.18 75); 
+  --color-secondary-600: oklch(0.55 0.16 75);
+  --color-secondary-700: oklch(0.45 0.13 75);
+  --color-secondary-800: oklch(0.35 0.10 75);
+  --color-secondary-900: oklch(0.25 0.07 75);
+  --color-secondary-950: oklch(0.15 0.04 75);
+
+
+  --color-tertiary-50: oklch(0.98 0.02 15);
+  --color-tertiary-100: oklch(0.95 0.04 15);
+  --color-tertiary-200: oklch(0.90 0.08 15);
+  --color-tertiary-300: oklch(0.82 0.12 15);
+  --color-tertiary-400: oklch(0.74 0.16 15);
+  --color-tertiary-500: oklch(0.65 0.18 15); 
+  --color-tertiary-600: oklch(0.55 0.16 15);
+  --color-tertiary-700: oklch(0.45 0.13 15);
+  --color-tertiary-800: oklch(0.35 0.10 15);
+  --color-tertiary-900: oklch(0.25 0.07 15);
+  --color-tertiary-950: oklch(0.15 0.04 15);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  
+  body {
+    overflow-x: hidden;
+  }
+
+  html.dark {
+    background-color: #020420;
+    color: #f8fafc;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100 dark:bg-[#020420];
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-[#0d123e] border-2 border-slate-100 dark:border-[#020420] rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-500;
+  }
+}
+
+.nuxt-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+}
+
+html.dark .nuxt-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.nuxt-grid-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* Dynamically uses your OKLCH brand color for the glow */
+  background: radial-gradient(circle 800px at 50% 200px, color-mix(in oklch, var(--color-brand-500) 15%, transparent), transparent 80%);
+  pointer-events: none;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.05); }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 6s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+.animate-float {
+  animation: float 5s infinite ease-in-out;
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 18px;
+  background-color: currentColor;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+@keyframes blink {
+  from, to { background-color: transparent }
+  50% { background-color: currentColor }
+}
+
+.glass-panel {
+  background: rgba(4, 7, 29, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+  border-color: color-mix(in oklch, var(--color-brand-500) 20%, transparent);
+  box-shadow: 0 10px 30px -10px color-mix(in oklch, var(--color-brand-500) 10%, transparent);
+}
+
+.doc-sidebar-active {
+  color: var(--color-brand-500);
+  border-left-color: var(--color-brand-500);
+}
+
+@keyframes matrix-fall {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.matrix-stream {
+  animation: matrix-fall 12s linear infinite;
+}
